@@ -43,6 +43,9 @@ public class SecurityConfig
                         // Any role endpoints (authenticated users)
                         .requestMatchers(HttpMethod.POST, "/users").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/swagger-ui.html").permitAll()
+                        .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/reports/user/{userId}").authenticated()
                         .requestMatchers(HttpMethod.POST, "/reports/createReport").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/reports/{reportId}").authenticated());

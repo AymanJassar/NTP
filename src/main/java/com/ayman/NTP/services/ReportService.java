@@ -60,7 +60,7 @@ public class ReportService {
         
         Report report = reportMapper.toEntity(request);
         report.setUser(user);
-        report.setStatus(ReportStatus.PENDING); // Default status for new reports
+        report.setStatus(ReportStatus.UNDER_REVIEW); // Default status for new reports
         
         Report savedReport = reportRepository.save(report);
         return reportMapper.toDto(savedReport);
