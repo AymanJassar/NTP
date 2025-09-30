@@ -48,6 +48,8 @@ public class ReportController {
     {
         ReportDto report = reportService.createReport(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(report);
+
+
     }
 
     @PatchMapping("/updateReportStatus/{reportId}")
